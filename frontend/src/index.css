@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: dracula;
+}
+
+@layer base {
+  [data-sonner-toast][data-x-position="right"] {
+    @apply bg-base-100! border-none!;
+  }
+  [data-sonner-toast][data-styled="true"] [data-title] {
+    @apply text-success!;
+  }
+  [data-sonner-toast][data-styled="true"] [data-icon] {
+    @apply text-success!;
+  }
+}
