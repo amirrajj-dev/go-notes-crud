@@ -27,9 +27,9 @@ func NewNoteHandler(noteService services.NoteService) *NoteHandler {
 // @Accept json
 // @Produce json
 // @Param note body models.CreateNoteRequest true "Note data"
-// @Success 201 {object} SuccessResponse
-// @Failure 401 {object} ErrorResponse "unauthorized"
-// @Failure 500 {object} ErrorResponse "internal error"
+// @Success 201 {object} utils.SuccessResponse
+// @Failure 401 {object} utils.ErrorResponse "unauthorized"
+// @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
 // @Router /api/notes [post]
 func (h *NoteHandler) Create(c *gin.Context) {
@@ -55,9 +55,9 @@ func (h *NoteHandler) Create(c *gin.Context) {
 // @Description Returns a paginated list of notes belonging to the authenticated user
 // @Tags notes
 // @Produce json
-// @Success 200 {object} SuccessResponseWithTotal "notes list"
-// @Failure 401 {object} ErrorResponse "unauthorized"
-// @Failure 500 {object} ErrorResponse "internal error"
+// @Success 200 {object} utils.SuccessResponseWithTotal "notes list"
+// @Failure 401 {object} utils.ErrorResponse "unauthorized"
+// @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
 // @Router /api/notes [get]
 func (h *NoteHandler) FindAll(c *gin.Context) {
@@ -80,9 +80,9 @@ func (h *NoteHandler) FindAll(c *gin.Context) {
 // @Tags notes
 // @Produce json
 // @Param id path string true "Note ID"
-// @Success 200 {object} SuccessResponse "note object"
-// @Failure 401 {object} ErrorResponse "unauthorized"
-// @Failure 500 {object} ErrorResponse "internal error"
+// @Success 200 {object} utils.SuccessResponse "note object"
+// @Failure 401 {object} utils.ErrorResponse "unauthorized"
+// @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
 // @Router /api/notes/{id} [get]
 func (h *NoteHandler) FindOne(c *gin.Context) {
@@ -106,9 +106,9 @@ func (h *NoteHandler) FindOne(c *gin.Context) {
 // @Tags notes
 // @Produce json
 // @Param id path string true "Note ID"
-// @Success 200 {object} SuccessResponse "deletion confirmation"
-// @Failure 401 {object} ErrorResponse "unauthorized"
-// @Failure 500 {object} ErrorResponse "internal error"
+// @Success 200 {object} utils.SuccessResponse "deletion confirmation"
+// @Failure 401 {object} utils.ErrorResponse "unauthorized"
+// @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
 // @Router /api/notes/{id} [delete]
 func (h *NoteHandler) Delete(c *gin.Context) {
@@ -135,9 +135,9 @@ func (h *NoteHandler) Delete(c *gin.Context) {
 // @Produce json
 // @Param id path string true "Note ID"
 // @Param note body models.UpdateNoteRequest true "Updated fields"
-// @Success 200 {object} SuccessResponse "updated note"
-// @Failure 401 {object} ErrorResponse "unauthorized"
-// @Failure 500 {object} ErrorResponse "internal error"
+// @Success 200 {object} utils.SuccessResponse "updated note"
+// @Failure 401 {object} utils.ErrorResponse "unauthorized"
+// @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
 // @Router /api/notes/{id} [put]
 func (h *NoteHandler) Update(c *gin.Context) {

@@ -1,0 +1,317 @@
+definitions:
+  models.CreateNoteRequest:
+    properties:
+      content:
+        example: chest + shoulders + triceps
+        type: string
+      pinned:
+        example: true
+        type: boolean
+      title:
+        example: workout
+        type: string
+    required:
+    - content
+    - title
+    type: object
+  models.LoginRequest:
+    properties:
+      email:
+        example: johnDoe.example.com
+        type: string
+      password:
+        example: johnpass123
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  models.RegisterRequest:
+    properties:
+      email:
+        example: johnDoe.example.com
+        type: string
+      name:
+        example: john doe
+        maxLength: 100
+        minLength: 2
+        type: string
+      password:
+        example: johnpass123
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  models.UpdateNoteRequest:
+    properties:
+      content:
+        example: back + biceps
+        type: string
+      pinned:
+        example: false
+        type: boolean
+      title:
+        example: workout updated
+        type: string
+    type: object
+  utils.ErrorResponse:
+    properties:
+      error:
+        type: string
+      path:
+        type: string
+      success:
+        type: boolean
+      timestamp:
+        type: string
+    type: object
+  utils.SuccessResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      path:
+        type: string
+      success:
+        type: boolean
+      timestamp:
+        type: string
+    type: object
+  utils.SuccessResponseWithTotal:
+    properties:
+      data: {}
+      message:
+        type: string
+      path:
+        type: string
+      success:
+        type: boolean
+      timestamp:
+        type: string
+      total:
+        type: integer
+    type: object
+info:
+  contact: {}
+paths:
+  /api/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Login a user with email and password
+      parameters:
+      - description: User login data
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Login a user
+      tags:
+      - users
+  /api/auth/me:
+    get:
+      description: Get the currently logged-in user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Get current user
+      tags:
+      - users
+  /api/auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a new user with name and email and password
+      parameters:
+      - description: User registration data
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Register a new user
+      tags:
+      - users
+  /api/notes:
+    get:
+      description: Returns a paginated list of notes belonging to the authenticated
+        user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: notes list
+          schema:
+            $ref: '#/definitions/utils.SuccessResponseWithTotal'
+        "401":
+          description: unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: internal error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: List all notes of the current user
+      tags:
+      - notes
+    post:
+      consumes:
+      - application/json
+      description: Create a note for the authenticated user
+      parameters:
+      - description: Note data
+        in: body
+        name: note
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateNoteRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "401":
+          description: unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: internal error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new note
+      tags:
+      - notes
+  /api/notes/{id}:
+    delete:
+      description: Remove a note by its ID (must belong to the authenticated user)
+      parameters:
+      - description: Note ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: deletion confirmation
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "401":
+          description: unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: internal error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete a note
+      tags:
+      - notes
+    get:
+      description: Retrieve a note by its ID (must belong to the authenticated user)
+      parameters:
+      - description: Note ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: note object
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "401":
+          description: unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: internal error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Get a single note
+      tags:
+      - notes
+    put:
+      consumes:
+      - application/json
+      description: Modify title, content or pinned flag of a note (must belong to
+        the authenticated user)
+      parameters:
+      - description: Note ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Updated fields
+        in: body
+        name: note
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateNoteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: updated note
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "401":
+          description: unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: internal error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Update a note
+      tags:
+      - notes
+swagger: "2.0"

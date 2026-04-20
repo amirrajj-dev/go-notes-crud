@@ -7,6 +7,9 @@ import (
 	"github.com/amirrajj-dev/go-notes-crud/internal/middlewares"
 	"github.com/amirrajj-dev/go-notes-crud/internal/routes"
 	"github.com/gin-gonic/gin"
+	_ "github.com/amirrajj-dev/go-notes-crud/docs"
+    ginSwagger "github.com/swaggo/gin-swagger"
+    swaggerFiles "github.com/swaggo/files"
 )
 
 
@@ -20,6 +23,7 @@ func NewServer() *gin.Engine {
 			"message" : "OK",
 		})
 	})
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	r.Use(middlewares.CorsMiddleware())
 	routes.RegisterNoteRoutes(r)
 	routes.RegisterAuthRoutes(r)

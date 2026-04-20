@@ -17,13 +17,13 @@ type Note struct {
 }
 
 type CreateNoteRequest struct {
-	Title string `json:"title" binding:"required"`
-	Content string `json:"content" binding:"required"`
-	Pinned bool   `json:"pinned"`
+	Title string `json:"title" binding:"required" example:"workout"`
+	Content string `json:"content" binding:"required" example:"chest + shoulders + triceps"`
+	Pinned bool   `json:"pinned" example:"true"`
 }
 
 type UpdateNoteRequest struct {
-	Title string `json:"title"`
-	Content string `json:"content"`
-	Pinned *bool   `json:"pinned"`
+	Title string `json:"title" example:"workout updated"`
+	Content string `json:"content" example:"back + biceps"`
+	Pinned *bool   `json:"pinned" example:"false"`
 }

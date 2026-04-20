@@ -19,14 +19,14 @@ type User struct {
 }
 
 type RegisterRequest struct {
-	Name     string `json:"name" bson:"name" binding:"required,min=2,max=100"`
-	Email    string `json:"email" binding:"required,email"`
-	Password string `json:"password" binding:"required"`
+	Name     string `json:"name" bson:"name" binding:"required,min=2,max=100" example:"john doe"`
+	Email    string `json:"email" binding:"required,email" example:"johnDoe.example.com"`
+	Password string `json:"password" binding:"required" example:"johnpass123"`
 }
 
 type LoginRequest struct {
-	Email    string `json:"email" binding:"required,email"`
-	Password string `json:"password" binding:"required"`
+	Email    string `json:"email" binding:"required,email" example:"johnDoe.example.com"`
+	Password string `json:"password" binding:"required" example:"johnpass123"`
 }
 
 func (u *User) ToResponse() *utils.UserResponse {
