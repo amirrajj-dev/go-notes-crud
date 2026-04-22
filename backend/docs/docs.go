@@ -9,13 +9,18 @@ const docTemplate = `{
     "info": {
         "description": "{{escape .Description}}",
         "title": "{{.Title}}",
+        "termsOfService": "http://swagger.io/terms/",
         "contact": {},
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
         "version": "{{.Version}}"
     },
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/api/auth/login": {
+        "/auth/login": {
             "post": {
                 "description": "Login a user with email and password",
                 "consumes": [
@@ -55,7 +60,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/api/auth/me": {
+        "/auth/me": {
             "get": {
                 "description": "Get the currently logged-in user",
                 "produces": [
@@ -81,7 +86,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/api/auth/register": {
+        "/auth/register": {
             "post": {
                 "description": "Register a new user with name and email and password",
                 "consumes": [
@@ -121,7 +126,42 @@ const docTemplate = `{
                 }
             }
         },
-        "/api/notes": {
+        "/health": {
+            "get": {
+                "description": "Check if the API server is running",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Health"
+                ],
+                "summary": "Health check",
+                "responses": {
+                    "200": {
+                        "description": "Server is healthy",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/utils.SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/notes": {
             "get": {
                 "security": [
                     {
@@ -207,7 +247,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/api/notes/{id}": {
+        "/notes/{id}": {
             "get": {
                 "security": [
                     {
@@ -490,17 +530,25 @@ const docTemplate = `{
                 }
             }
         }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "description": "JWT token stored in cookie",
+            "type": "apiKey",
+            "name": "taskio-cookie",
+            "in": "cookie"
+        }
     }
 }`
 
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
-	Version:          "",
-	Host:             "",
-	BasePath:         "",
+	Version:          "1.0",
+	Host:             "localhost:3000",
+	BasePath:         "/api",
 	Schemes:          []string{},
-	Title:            "",
-	Description:      "",
+	Title:            "Go Notes Crud API",
+	Description:      "Task management system API with real-time features",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 }

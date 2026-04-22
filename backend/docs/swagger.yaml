@@ -1,3 +1,4 @@
+basePath: /api
 definitions:
   models.CreateNoteRequest:
     properties:
@@ -93,10 +94,18 @@ definitions:
       total:
         type: integer
     type: object
+host: localhost:3000
 info:
   contact: {}
+  description: Task management system API with real-time features
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Go Notes Crud API
+  version: "1.0"
 paths:
-  /api/auth/login:
+  /auth/login:
     post:
       consumes:
       - application/json
@@ -122,7 +131,7 @@ paths:
       summary: Login a user
       tags:
       - users
-  /api/auth/me:
+  /auth/me:
     get:
       description: Get the currently logged-in user
       produces:
@@ -139,7 +148,7 @@ paths:
       summary: Get current user
       tags:
       - users
-  /api/auth/register:
+  /auth/register:
     post:
       consumes:
       - application/json
@@ -165,7 +174,27 @@ paths:
       summary: Register a new user
       tags:
       - users
-  /api/notes:
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: Check if the API server is running
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Server is healthy
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  type: string
+              type: object
+      summary: Health check
+      tags:
+      - Health
+  /notes:
     get:
       description: Returns a paginated list of notes belonging to the authenticated
         user
@@ -220,7 +249,7 @@ paths:
       summary: Create a new note
       tags:
       - notes
-  /api/notes/{id}:
+  /notes/{id}:
     delete:
       description: Remove a note by its ID (must belong to the authenticated user)
       parameters:
@@ -314,4 +343,10 @@ paths:
       summary: Update a note
       tags:
       - notes
+securityDefinitions:
+  BearerAuth:
+    description: JWT token stored in cookie
+    in: cookie
+    name: taskio-cookie
+    type: apiKey
 swagger: "2.0"

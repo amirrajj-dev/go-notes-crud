@@ -31,7 +31,7 @@ func NewUserHandler(authService services.AuthService) *UserHandler {
 // @Param user body models.RegisterRequest true "User registration data"
 // @Success 201 {object} utils.SuccessResponse
 // @Failure 500 {object} utils.ErrorResponse
-// @Router /api/auth/register [post]
+// @Router /auth/register [post]
 func (h *UserHandler) Register(c *gin.Context) {
 	var req models.RegisterRequest
 	if !helpers.BindJSON(c, &req) {
@@ -70,7 +70,7 @@ func (h *UserHandler) Register(c *gin.Context) {
 // @Param user body models.LoginRequest true "User login data"
 // @Success 200 {object} utils.SuccessResponse
 // @Failure 500 {object} utils.ErrorResponse
-// @Router /api/auth/login [post]
+// @Router /auth/login [post]
 func (h *UserHandler) Login(c *gin.Context) {
 	var req models.LoginRequest
 	if !helpers.BindJSON(c, &req) {
@@ -107,7 +107,7 @@ func (h *UserHandler) Login(c *gin.Context) {
 // @Produce json
 // @Success 200 {object} utils.SuccessResponse
 // @Failure 401 {object} utils.ErrorResponse
-// @Router /api/auth/me [get]
+// @Router /auth/me [get]
 func (h *UserHandler) GetMe(c *gin.Context) {
 	userID, exists := utils.GetUserIDFromContext(c)
 	if !exists {

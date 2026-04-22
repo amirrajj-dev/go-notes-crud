@@ -1,10 +1,20 @@
 {
     "swagger": "2.0",
     "info": {
-        "contact": {}
+        "description": "Task management system API with real-time features",
+        "title": "Go Notes Crud API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {},
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0"
     },
+    "host": "localhost:3000",
+    "basePath": "/api",
     "paths": {
-        "/api/auth/login": {
+        "/auth/login": {
             "post": {
                 "description": "Login a user with email and password",
                 "consumes": [
@@ -44,7 +54,7 @@
                 }
             }
         },
-        "/api/auth/me": {
+        "/auth/me": {
             "get": {
                 "description": "Get the currently logged-in user",
                 "produces": [
@@ -70,7 +80,7 @@
                 }
             }
         },
-        "/api/auth/register": {
+        "/auth/register": {
             "post": {
                 "description": "Register a new user with name and email and password",
                 "consumes": [
@@ -110,7 +120,42 @@
                 }
             }
         },
-        "/api/notes": {
+        "/health": {
+            "get": {
+                "description": "Check if the API server is running",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Health"
+                ],
+                "summary": "Health check",
+                "responses": {
+                    "200": {
+                        "description": "Server is healthy",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/utils.SuccessResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/notes": {
             "get": {
                 "security": [
                     {
@@ -196,7 +241,7 @@
                 }
             }
         },
-        "/api/notes/{id}": {
+        "/notes/{id}": {
             "get": {
                 "security": [
                     {
@@ -478,6 +523,14 @@
                     "type": "integer"
                 }
             }
+        }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "description": "JWT token stored in cookie",
+            "type": "apiKey",
+            "name": "taskio-cookie",
+            "in": "cookie"
         }
     }
 }

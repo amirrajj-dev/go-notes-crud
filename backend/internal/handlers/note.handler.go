@@ -31,7 +31,7 @@ func NewNoteHandler(noteService services.NoteService) *NoteHandler {
 // @Failure 401 {object} utils.ErrorResponse "unauthorized"
 // @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
-// @Router /api/notes [post]
+// @Router /notes [post]
 func (h *NoteHandler) Create(c *gin.Context) {
 	userID, exists := utils.GetUserIDFromContext(c)
 	if !exists {
@@ -59,7 +59,7 @@ func (h *NoteHandler) Create(c *gin.Context) {
 // @Failure 401 {object} utils.ErrorResponse "unauthorized"
 // @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
-// @Router /api/notes [get]
+// @Router /notes [get]
 func (h *NoteHandler) FindAll(c *gin.Context) {
 	userID, exists := utils.GetUserIDFromContext(c)
 	if !exists {
@@ -84,7 +84,7 @@ func (h *NoteHandler) FindAll(c *gin.Context) {
 // @Failure 401 {object} utils.ErrorResponse "unauthorized"
 // @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
-// @Router /api/notes/{id} [get]
+// @Router /notes/{id} [get]
 func (h *NoteHandler) FindOne(c *gin.Context) {
 	userID, exists := utils.GetUserIDFromContext(c)
 	if !exists {
@@ -110,7 +110,7 @@ func (h *NoteHandler) FindOne(c *gin.Context) {
 // @Failure 401 {object} utils.ErrorResponse "unauthorized"
 // @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
-// @Router /api/notes/{id} [delete]
+// @Router /notes/{id} [delete]
 func (h *NoteHandler) Delete(c *gin.Context) {
 	userID, exists := utils.GetUserIDFromContext(c)
 	if !exists {
@@ -139,7 +139,7 @@ func (h *NoteHandler) Delete(c *gin.Context) {
 // @Failure 401 {object} utils.ErrorResponse "unauthorized"
 // @Failure 500 {object} utils.ErrorResponse "internal error"
 // @Security ApiKeyAuth
-// @Router /api/notes/{id} [put]
+// @Router /notes/{id} [put]
 func (h *NoteHandler) Update(c *gin.Context) {
 	userID, exists := utils.GetUserIDFromContext(c)
 	if !exists {
