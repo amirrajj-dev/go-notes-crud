@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: notes-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: notes_db
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - notes-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Mongo Express (Web UI for MongoDB)
+  mongo-express:
+    image: mongo-express:latest
+    container_name: notes-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: password123
+      ME_CONFIG_MONGODB_URL: mongodb://admin:password123@mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: password123
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - notes-network
+
+  # Backend API
+  backend:
+    build: ./backend
+    container_name: notes-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URL: mongodb://admin:password123@mongodb:27017/user_db?authSource=admin
+      MONGO_DB_NAME: notes_db
+      PORT: :3000
+      JWT_SECRET: "7ba7dddf763c2d8d75955d12bae0b193487be5c883f58a1651a9819c38415c1e852869c134c8ad18c6c89750"
+      JWT_EXPIRY_HOURS_REGISTER: 24
+      JWT_EXPIRY_HOURS_LOGIN: 7
+      NODE_ENV: development
+      COOKIE_NAME: note-app-token
+      FRONTEND_URL: http://localhost:5173
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - notes-network
+
+  # Frontend Application
+  frontend:
+    build: ./frontend
+    container_name: notes-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    environment:
+      VITE_BACKEND_URL: http://localhost:3000/api
+    depends_on:
+      - backend
+    networks:
+      - notes-network
+
+# Volumes for persistent data
+volumes:
+  mongodb_data:
+    driver: local
+
+# Networks
+networks:
+  notes-network:
+    driver: bridge
